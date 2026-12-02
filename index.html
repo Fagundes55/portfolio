@@ -144,7 +144,7 @@ nav ul a:hover{color:var(--ink)}
 
 .audit-head{margin-bottom:12px;color:var(--muted)}
 .bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
-.bars li{display:grid;grid-template-columns:118px 1fr 36px 34px;align-items:center;gap:8px;font-size:11px}
+.bars li{display:grid;grid-template-columns:118px 1fr 36px 40px;align-items:center;gap:8px;font-size:11px}
 .track{height:8px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
 .fill{display:block;height:100%;width:var(--v);background:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .bars .val{text-align:right;font-variant-numeric:tabular-nums}
@@ -251,7 +251,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div>
     <p class="label">Pinkerton Reis Fagundes · Analista de Dados &amp; BI</p>
     <h1 style="margin-top:14px">Bases brutas viram <em>dados confiáveis</em> e decisões claras.</h1>
-    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBA em Business Intelligence. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de bases com dezenas de milhões de registros, conformidade com a LGPD e painéis que substituem planilhas.</p>
+    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBAs em Business Intelligence e em Engenharia de Dados. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de bases com dezenas de milhões de registros, conformidade com a LGPD e painéis que substituem planilhas.</p>
     <div class="ctas">
       <a class="btn primary" href="#projetos">Ver projetos</a>
       <a class="btn" href="#contato">Entrar em contato</a>
@@ -287,7 +287,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         <div class="pab">
           <div><p class="label">Problema</p><p>Cargas manuais, scripts soltos e sem controle de versão, difíceis de monitorar.</p></div>
           <div><p class="label">Abordagem</p><p>CI/CD com GitHub Actions, transformações em arquivos .sql versionados e camada silver no PostgreSQL.</p></div>
-          <div><p class="label">Resultado</p><p class="todo">Ex.: X cargas agendadas, Y horas/semana economizadas</p></div>
+          <div><p class="label">Resultado</p><p>Cargas que dependiam de execução manual passaram a rodar orquestradas, com deploy automático e transformações migradas para dbt (validação de 98,1% de correspondência com a carga anterior).</p></div>
         </div>
         <ul class="stack"><li>Airflow</li><li>Python</li><li>PostgreSQL</li><li>GitHub Actions</li><li>AWS</li><li>Docker</li></ul>
         <a class="more" href="#">Ver case completo →</a>
@@ -318,7 +318,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         <div class="pab">
           <div><p class="label">Problema</p><p>Compartilhar bases sem expor dados pessoais e sem travar o banco em exportações gigantes.</p></div>
           <div><p class="label">Abordagem</p><p>Scripts SQL de mascaramento por tipo de campo e export via COPY em streaming para o S3.</p></div>
-          <div><p class="label">Resultado</p><p class="todo">Ex.: tempo de export, volume entregue</p></div>
+          <div><p class="label">Resultado</p><p>~200 milhões de registros mascarados e entregues no S3 sem expor dados pessoais e sem travar o banco de produção.</p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>PostgreSQL / RDS</li><li>AWS S3</li><li>LGPD</li></ul>
         <a class="more" href="#">Ver case completo →</a>
@@ -364,9 +364,9 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <ul class="bars">
             <li data-v="97" data-min="90"><span>CPF/CNPJ válido</span><span class="track"><span class="fill" style="--v:97%"></span></span><span class="val">97%</span><span class="pill ok">ok</span></li>
             <li data-v="68" data-min="60"><span>telefone válido</span><span class="track"><span class="fill" style="--v:68%"></span></span><span class="val">68%</span><span class="pill ok">ok</span></li>
-            <li data-v="41" data-min="50"><span>e-mail válido</span><span class="track"><span class="fill" style="--v:41%"></span></span><span class="val">41%</span><span class="pill nok">nok</span></li>
+            <li data-v="41" data-min="50"><span>e-mail válido</span><span class="track"><span class="fill" style="--v:41%"></span></span><span class="val">41%</span><span class="pill nok">falha</span></li>
             <li data-v="4" data-max="5"><span>duplicidade</span><span class="track"><span class="fill" style="--v:4%"></span></span><span class="val">4%</span><span class="pill ok">ok</span></li>
-            <li data-v="55" data-min="60"><span>recência &lt; 12 meses</span><span class="track"><span class="fill" style="--v:55%"></span></span><span class="val">55%</span><span class="pill nok">nok</span></li>
+            <li data-v="55" data-min="60"><span>recência &lt; 12 meses</span><span class="track"><span class="fill" style="--v:55%"></span></span><span class="val">55%</span><span class="pill nok">falha</span></li>
           </ul>
         </div>
       </div>
@@ -471,7 +471,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div class="exp">
     <div class="row">
       <span class="when">mai 2026 — atual</span>
-      <div><h3>Analista de Dados (DBM) · Everon</h3><p>Extração e segmentação de dados para DBM e inteligência comercial. Tratamento, enriquecimento e higienização de grandes volumes de contatos em SQL e PostgreSQL, com bases segmentadas para prospecção e campanhas.</p></div>
+      <div><h3>Analista de Dados (DBM) · Everon</h3><p>Engenharia e qualidade de dados para enriquecimento e inteligência comercial. Pipelines em produção com Airflow e dbt na AWS, mascaramento LGPD em ~200 milhões de registros e auditoria de bases de até 78 milhões de registros. Também tratamento, higienização e segmentação de contatos em SQL e PostgreSQL para prospecção e campanhas.</p></div>
     </div>
     <div class="row">
       <span class="when">jul 2025 — mai 2026</span>
@@ -488,20 +488,16 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div class="sec-head"><h2>Formação</h2><span class="label">acadêmica e certificações</span></div>
   <div class="exp">
     <div class="row">
+      <span class="when">concluído · 2026</span>
+      <div><h3>MBA em Engenharia de Dados · UNOPAR</h3><p>Pós-graduação lato sensu em engenharia de dados: pipelines, orquestração, modelagem e arquitetura de dados.</p></div>
+    </div>
+    <div class="row">
       <span class="when">mai 2025 — nov 2025</span>
       <div><h3>MBA em Business Intelligence · UNOPAR</h3><p>Pós-graduação lato sensu voltada à transformação de dados em insights estratégicos, com modelagem de dados e análise.</p></div>
     </div>
     <div class="row">
       <span class="when">out 2022 — abr 2025</span>
       <div><h3>Graduação em Ciência de Dados · Estácio</h3><p>Python para análise de dados e machine learning. Projeto final: modelo de classificação de diabetes, aprovado com nota máxima.</p></div>
-    </div>
-    <div class="row">
-      <span class="when">em andamento · 2026</span>
-      <div><h3>MBA em Engenharia de Dados · UNOPAR</h3><p>Conclusão prevista para 2026.</p></div>
-    </div>
-    <div class="row">
-      <span class="when">em andamento · 2026</span>
-      <div><h3>Pós-graduação em Gestão Estratégica de Dados · Uniavan</h3><p>Conclusão prevista para 2026.</p></div>
     </div>
     <div class="row">
       <span class="when">certificações</span>
