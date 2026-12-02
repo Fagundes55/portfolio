@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case · Tabelas grandes</title>
+<meta name="description" content="Case de Pinkerton Reis Fagundes: manipulação e auditoria de grandes tabelas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Página de case: mesma identidade da index (tokens copiados de lá) */
+:root{
+  --bg:#EDF0F3;
+  --surface:#F8FAFB;
+  --ink:#16202B;
+  --muted:#556270;
+  --line:#CDD4DB;
+  --accent:#B8741A;
+  --accent-soft:#F3E3CB;
+  --ok:#2F7D4F;
+  --bad:#B3412E;
+  --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161C;--surface:#182029;--ink:#E6EBF0;--muted:#97A4B2;--line:#2A3541;
+    --accent:#E2A04A;--accent-soft:#3A2C1A;--ok:#5CC08A;--bad:#E58A74;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161C;--surface:#182029;--ink:#E6EBF0;--muted:#97A4B2;--line:#2A3541;
+  --accent:#E2A04A;--accent-soft:#3A2C1A;--ok:#5CC08A;--bad:#E58A74;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;padding-inline:20px;padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:28px}
+nav .brand{font-family:var(--mono);font-weight:500}
+nav a.back{text-decoration:none;color:var(--muted);font-size:15px}
+nav a.back:hover{color:var(--ink)}
+
+header h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-.02em;margin-top:14px}
+header .lede{margin-top:20px;color:var(--muted);font-size:18px;max-width:60ch}
+.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{font-family:var(--mono);font-size:12px;color:var(--ok);border:1px solid currentColor;border-radius:99px;padding:1px 10px}
+.stack{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{font-family:var(--mono);font-size:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.nums > div{padding:20px;border-left:1px solid var(--line);min-width:0}
+.nums > div:first-child{border-left:0}
+.nums b{display:block;font-family:var(--display);font-size:clamp(30px,4.4vw,42px);font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+
+section h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+section > p{max-width:66ch}
+section > p + p{margin-top:14px}
+
+/* fluxo */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:f}
+.flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 12px;min-width:0;counter-increment:f}
+.flow li::before{content:counter(f, decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--accent)}
+.flow li b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.flow li span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+.flow li + li::after{content:"";position:absolute;left:-10px;top:50%;width:10px;height:1px;background:var(--accent)}
+.flow-note{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
+
+/* decisões */
+.dec{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dec > div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}
+.dec h3{font-size:18px;font-weight:700}
+.dec p{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* código */
+pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6}
+pre .c{color:var(--muted)}
+pre .k{color:var(--accent)}
+.code-note{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tbl td.n{text-align:right}
+.tbl th.n{text-align:right}
+.tbl-wrap{overflow-x:auto}
+
+ul.list{margin:0;padding-left:20px;max-width:66ch}
+ul.list li + li{margin-top:8px}
+
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.btn{font-family:var(--body);font-weight:600;font-size:15px;padding:12px 20px;border-radius:4px;text-decoration:none;border:1px solid var(--ink);display:inline-block}
+.btn.primary{background:var(--ink);color:var(--bg)}
+footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr}
+  .flow li + li::after{left:24px;top:-10px;width:1px;height:10px}
+  .dec{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nums{grid-template-columns:1fr}
+  .nums > div{border-left:0;border-top:1px solid var(--line)}
+  .nums > div:first-child{border-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <a class="back" href="index.html#projetos">← voltar aos projetos</a>
+  <span class="brand">pinkerton.dados</span>
+</nav>
+
+<header>
+  <div class="meta"><span class="label">02 / grandes volumes</span></div>
+  <h1>Manipulação e auditoria de grandes tabelas</h1>
+  <p class="lede">Carga, auditoria e análise de tabelas com mais de 100 milhões de linhas, do arquivo bruto até a consulta no PostgreSQL.</p>
+  <ul class="stack"><li>SQL</li><li>PostgreSQL</li><li>DuckDB</li><li>Python</li></ul>
+</header>
+
+<section>
+  <h2>O desafio</h2>
+  <p>Arquivos de texto com dezenas de milhões de linhas trazem problemas que não aparecem em arquivos pequenos: encoding misturado, linhas quebradas e separador dentro do texto. Um erro no meio da carga pode custar horas.</p>
+</section>
+
+<section>
+  <h2>Do arquivo à tabela auditada</h2>
+  <ol class="flow">
+    <li><b>inspeção</b><span>separador, encoding, cabeçalho e número de colunas</span></li>
+    <li><b>conversão</b><span>para UTF-8, só quando o arquivo precisa</span></li>
+    <li><b>tratamento</b><span>limpeza do arquivo, com DuckDB ou Python</span></li>
+    <li><b>carga</b><span>COPY para o PostgreSQL</span></li>
+    <li><b>auditoria</b><span>volume, preenchimento, duplicidade e consistência em SQL</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Técnicas para arquivos grandes</h2>
+  <div class="dec">
+    <div>
+      <h3>Tudo como texto na entrada</h3>
+      <p>Nenhuma coluna é convertida na leitura. Assim, um valor fora do formato não derruba a carga, e a tipagem fica para depois.</p>
+    </div>
+    <div>
+      <h3>Separador que não aparece no texto</h3>
+      <p>O arquivo limpo usa um caractere de controle como separador, em vez de vírgula ou ponto e vírgula, que podem estar dentro de um campo.</p>
+    </div>
+    <div>
+      <h3>Um COPY só</h3>
+      <p>Com o arquivo já limpo, a carga no PostgreSQL é feita de uma vez.</p>
+    </div>
+    <div>
+      <h3>Perda medida</h3>
+      <p>Leitura tolerante descarta linhas malformadas. Por isso a perda é calculada e registrada, para não passar despercebida.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Exemplo de código</h2>
+<pre><code><span class="c">-- exemplos genéricos, escritos para esta página</span>
+<span class="c">-- 1. DuckDB: leitura tolerante, tudo como texto</span>
+<span class="k">create table</span> bruto <span class="k">as</span>
+<span class="k">select</span> * <span class="k">from</span> read_csv(<span class="k">'arquivo.txt'</span>, delim=<span class="k">';'</span>, all_varchar=true, ignore_errors=true);
+
+<span class="c">-- 2. PostgreSQL: auditoria numa leitura só da tabela</span>
+<span class="k">select</span>
+    count(*)                                     <span class="k">as</span> linhas,
+    count(<span class="k">distinct</span> id)                           <span class="k">as</span> ids_unicos,
+    round(100.0 * count(campo_a) / count(*), 1)  <span class="k">as</span> pct_campo_a,
+    round(100.0 * count(campo_b) / count(*), 1)  <span class="k">as</span> pct_campo_b
+<span class="k">from</span> base_exemplo;</code></pre>
+</section>
+
+<div class="end">
+  <a class="back" href="index.html#projetos" style="color:var(--muted);text-decoration:none">← voltar aos projetos</a>
+  <a class="btn primary" href="index.html#contato">Vamos conversar</a>
+</div>
+
+<footer>pinkerton.dados · sem nomes de bases nem dados reais</footer>
+</div>
+</body>
+</html>
