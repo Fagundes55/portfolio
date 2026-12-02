@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case · Pipeline com Airflow e dbt</title>
-<meta name="description" content="Case de Pinkerton Reis Fagundes: carga automática de uma base pública mensal com Airflow e dbt.">
+<meta name="description" content="Case de Pinkerton Reis Fagundes: pipeline de uma base pública mensal com Airflow e dbt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -124,25 +124,26 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
 
 <header>
   <div class="meta"><span class="label">01 / pipeline</span><span class="status">em produção</span></div>
-  <h1>Carga automática de uma base pública mensal com Airflow e dbt</h1>
-  <p class="lede">Uma base do governo federal sai uma vez por mês, num dia que ninguém sabe ao certo. Transformei uma carga manual, lenta e que falhava por falta de disco num pipeline que se dispara sozinho, roda em minutos e é validado contra a versão antiga.</p>
+  <h1>Pipeline de uma base pública mensal com Airflow e dbt</h1>
+  <p class="lede">Uma base do governo federal sai uma vez por mês, num dia que ninguém sabe ao certo. Migrei para dbt uma transformação lenta, que falhava por falta de disco, e validei o resultado contra a versão antiga. O disparo automático está desenhado e é a próxima etapa.</p>
   <ul class="stack"><li>Airflow</li><li>dbt</li><li>PostgreSQL</li><li>Python</li><li>AWS</li><li>GitHub Actions</li></ul>
 </header>
 
 <div class="nums" role="list">
-  <div role="listitem"><b>~6 min</b><span>carga completa, contra mais de 1 hora (e falha) na versão antiga</span></div>
-  <div role="listitem"><b>98,1%</b><span>de correspondência com a carga anterior, com as diferenças explicadas</span></div>
-  <div role="listitem"><b>segundos</b><span>é quanto dura uma execução quando ainda não há mês novo</span></div>
+  <div role="listitem"><b>~6 min</b><span>transformação da base completa, contra mais de 1 hora (e falha) na versão antiga</span></div>
+  <div role="listitem"><b>0</b><span>diferenças causadas por mudança de regra na comparação com a versão antiga</span></div>
+  <div role="listitem"><b>4 de 4</b><span>testes do dbt aprovados na carga completa</span></div>
 </div>
 
 <section>
   <h2>Contexto</h2>
-  <p>A fonte publica um arquivo por mês, mas sem data fixa: já saiu no meio do mês, já saiu perto do fim. O portal guarda só o último mês. Quando sai um mês novo, o anterior some.</p>
-  <p>A carga era disparada à mão, quando alguém lembrava de olhar o portal. E a transformação, escrita como um script SQL único, copiava tabelas inteiras para tabelas temporárias. Numa das execuções o disco do banco encheu depois de quase uma hora e a carga falhou. As novas tentativas automáticas falharam no mesmo ponto.</p>
+  <p>A fonte publica um arquivo por mês, mas sem data fixa. O portal guarda só o último mês. Quando sai um mês novo, o anterior some.</p>
+  <p>A carga é disparada à mão. E a transformação, escrita como um script SQL único, copiava uma tabela grande inteira, mais de uma vez, para tabelas temporárias. Numa das execuções o disco do banco encheu depois de mais de uma hora e a carga falhou. As novas tentativas automáticas falharam no mesmo ponto.</p>
 </section>
 
 <section>
-  <h2>Como o pipeline funciona</h2>
+  <h2>Desenho do pipeline</h2>
+  <p style="margin-bottom:18px">As etapas 03 e 04 estão em produção. As etapas 01, 02 e 05 formam o disparo automático, já desenhado e ainda não implantado.</p>
   <ol class="flow">
     <li><b>agenda</b><span>roda a cada 6 horas, do dia 15 ao fim do mês</span></li>
     <li><b>checa_publicacao</b><span>consulta só o cabeçalho do arquivo esperado, sem baixar</span></li>
@@ -150,7 +151,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     <li><b>dbt silver</b><span>transforma, padroniza e roda os testes</span></li>
     <li><b>grava_marca</b><span>registra o mês carregado só depois do sucesso</span></li>
   </ol>
-  <p class="flow-note">sem mês novo → a checagem encerra a execução em segundos, com status verde</p>
+  <p class="flow-note">sem mês novo → a checagem encerra a execução, com status verde</p>
 </section>
 
 <section>
@@ -170,14 +171,14 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </div>
     <div>
       <h3>Transformação reescrita no dbt</h3>
-      <p>Em vez de copiar tabelas inteiras, o modelo filtra cedo só o que interessa ao mês. Isso acabou com o disco cheio e trouxe testes, versionamento e documentação de graça.</p>
+      <p>Em vez de copiar tabelas inteiras, o modelo filtra logo no início só os registros necessários. A carga completa passou a terminar, com testes e versionamento.</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>O esqueleto da DAG</h2>
-<pre><code><span class="c"># versão simplificada, com nomes genéricos</span>
+<pre><code><span class="c"># desenho com o disparo automático, nomes genéricos</span>
 <span class="k">with</span> DAG(
     <span class="k">"base_publica_mensal"</span>,
     schedule=<span class="k">"0 */6 15-31 * *"</span>,   <span class="c"># a cada 6h, do dia 15 ao fim do mês</span>
@@ -192,7 +193,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     marca  = PythonOperator(task_id=<span class="k">"grava_marca"</span>, python_callable=grava_mes_carregado)
 
     checa &gt;&gt; bronze &gt;&gt; silver &gt;&gt; marca</code></pre>
-  <p class="code-note">trecho ilustrativo · o código real tem tratamento de erros e configuração de ambiente</p>
+  <p class="code-note">trecho ilustrativo</p>
 </section>
 
 <section>
@@ -203,9 +204,9 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
       <thead><tr><th>amostra</th><th class="n">tempo</th><th>testes dbt</th><th>diferenças</th></tr></thead>
       <tbody>
         <tr><td>100 registros</td><td class="n">69 s</td><td>ok</td><td>nenhuma</td></tr>
-        <tr><td>10 mil</td><td class="n">85 s</td><td>ok</td><td>2, explicadas</td></tr>
-        <tr><td>100 mil</td><td class="n">264 s</td><td>ok</td><td>0,016%</td></tr>
-        <tr><td>base completa</td><td class="n">336 s</td><td>ok</td><td>todas explicadas, nenhuma por erro de regra</td></tr>
+        <tr><td>10 mil</td><td class="n">85 s</td><td>ok</td><td>2 (dado novo e possível efeito da amostra)</td></tr>
+        <tr><td>100 mil</td><td class="n">264 s</td><td>ok</td><td>16 (0,016%), não detalhadas</td></tr>
+        <tr><td>base completa</td><td class="n">336 s</td><td>ok</td><td>150, nenhuma atribuída a regra; quase todas são dado novo ou antigo</td></tr>
       </tbody>
     </table>
   </div>
@@ -217,7 +218,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     <li>Antes de agendar, testar como a fonte publica de verdade. Foi assim que descobri que só o último mês fica disponível.</li>
     <li>Distinguir "ainda não tem dado" de "deu erro" muda a confiança no pipeline: verde quer dizer que está tudo certo, e vermelho quer dizer que alguém precisa olhar.</li>
     <li>Migrar com validação lado a lado deixa a troca segura e mostra exatamente o que mudou.</li>
-    <li>Próximo passo: registrar a data em que cada mês é publicado, para ajustar a janela de checagem com histórico.</li>
+    <li>Próximos passos: implantar o disparo automático e registrar a data em que cada mês é publicado, para ajustar a janela de checagem com histórico.</li>
   </ul>
 </section>
 

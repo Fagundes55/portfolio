@@ -292,7 +292,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         <div class="pab">
           <div><p class="label">Problema</p><p>Cargas manuais, scripts soltos e sem controle de versão, difíceis de monitorar.</p></div>
           <div><p class="label">Abordagem</p><p>CI/CD com GitHub Actions, transformações em arquivos .sql versionados e camada silver no PostgreSQL.</p></div>
-          <div><p class="label">Resultado</p><p>Cargas que dependiam de execução manual passaram a rodar orquestradas, com deploy automático e transformações migradas para dbt (validação de 98,1% de correspondência com a carga anterior).</p></div>
+          <div><p class="label">Resultado</p><p>Uma transformação que falhava por falta de disco depois de mais de 1 hora foi migrada para dbt e passou a rodar em cerca de 6 minutos.</p></div>
         </div>
         <ul class="stack"><li>Airflow</li><li>Python</li><li>PostgreSQL</li><li>GitHub Actions</li><li>AWS</li><li>Docker</li></ul>
         <a class="more" href="case-pipeline.html">Ver case completo →</a>
@@ -323,7 +323,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         <div class="pab">
           <div><p class="label">Problema</p><p>Compartilhar bases sem expor dados pessoais e sem travar o banco em exportações gigantes.</p></div>
           <div><p class="label">Abordagem</p><p>Scripts SQL de mascaramento por tipo de campo e export via COPY em streaming para o S3.</p></div>
-          <div><p class="label">Resultado</p><p>~200 milhões de registros mascarados e entregues no S3 sem expor dados pessoais e sem travar o banco de produção.</p></div>
+          <div><p class="label">Resultado</p><p class="todo">Ex.: tempo de export, volume entregue</p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>PostgreSQL / RDS</li><li>AWS S3</li><li>LGPD</li></ul>
         <span class="more soon">case completo em breve</span>
@@ -494,7 +494,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div class="exp">
     <div class="row">
       <span class="when">concluído · 2026</span>
-      <div><h3>MBA em Engenharia de Dados · UNOPAR</h3><p>Pós-graduação lato sensu em engenharia de dados: pipelines, orquestração, modelagem e arquitetura de dados.</p></div>
+      <div><h3>MBA em Engenharia de Dados · UNOPAR</h3><p>Pós-graduação lato sensu.</p></div>
     </div>
     <div class="row">
       <span class="when">mai 2025 — nov 2025</span>
