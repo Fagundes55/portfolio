@@ -109,6 +109,7 @@ nav ul a:hover{color:var(--ink)}
 .stack{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .stack li{font-family:var(--mono);font-size:12px;background:var(--accent-soft);color:var(--ink);padding:3px 9px;border-radius:3px}
 .case .more{display:inline-block;margin-top:18px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent)}
+.case .more.soon{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);border-bottom:0}
 
 /* visualizações animadas dos cases */
 .viz{align-self:start;display:flex;flex-direction:column;gap:8px;margin:0}
@@ -294,7 +295,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <div><p class="label">Resultado</p><p>Cargas que dependiam de execução manual passaram a rodar orquestradas, com deploy automático e transformações migradas para dbt (validação de 98,1% de correspondência com a carga anterior).</p></div>
         </div>
         <ul class="stack"><li>Airflow</li><li>Python</li><li>PostgreSQL</li><li>GitHub Actions</li><li>AWS</li><li>Docker</li></ul>
-        <a class="more" href="#">Ver case completo →</a>
+        <a class="more" href="case-pipeline.html">Ver case completo →</a>
       </div>
     <figure class="viz" data-viz="dag">
       <div class="win">
@@ -325,7 +326,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <div><p class="label">Resultado</p><p>~200 milhões de registros mascarados e entregues no S3 sem expor dados pessoais e sem travar o banco de produção.</p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>PostgreSQL / RDS</li><li>AWS S3</li><li>LGPD</li></ul>
-        <a class="more" href="#">Ver case completo →</a>
+        <span class="more soon">case completo em breve</span>
       </div>
     <figure class="viz" data-viz="mask">
       <div class="win">
@@ -358,7 +359,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <div><p class="label">Resultado</p><p>18 bases avaliadas e documentadas no mesmo padrão. <span class="todo">Tempo por base?</span></p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>Estatística descritiva</li><li>Data quality</li><li>Documentação</li></ul>
-        <a class="more" href="#">Ver case completo →</a>
+        <span class="more soon">case completo em breve</span>
       </div>
     <figure class="viz" data-viz="audit">
       <div class="win">
@@ -389,7 +390,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <div><p class="label">Resultado</p><p class="todo">Ex.: relatório que levava X horas agora atualiza sozinho</p></div>
         </div>
         <ul class="stack"><li>Power BI</li><li>DAX</li><li>Python</li><li>REST API</li></ul>
-        <a class="more" href="#">Ver case completo →</a>
+        <span class="more soon">case completo em breve</span>
       </div>
     <figure class="viz" data-viz="bi">
       <div class="win">
@@ -432,7 +433,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
           <div><p class="label">Resultado</p><p class="todo">A definir quando for ao ar</p></div>
         </div>
         <ul class="stack"><li>Streamlit</li><li>Python</li><li>AWS Cognito</li><li>S3</li></ul>
-        <a class="more" href="#">Ver case completo →</a>
+        <span class="more soon">case completo em breve</span>
       </div>
     <figure class="viz" data-viz="app">
       <div class="win">
