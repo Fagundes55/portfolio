@@ -139,12 +139,6 @@ nav ul a:hover{color:var(--ink)}
 .runs .sq i.new{animation:pop .4s ease}
 @keyframes pop{from{transform:scale(0)}}
 
-.mask{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
-.mask th{text-align:left;font-weight:500;color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px 0}
-.mask td{padding:7px 8px 7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.mask td.clear{color:var(--bad)}
-.mask-foot{margin-top:14px;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-variant-numeric:tabular-nums}
-.mask-foot b{color:var(--ink);font-weight:500}
 
 .audit-head{margin-bottom:12px;color:var(--muted)}
 .bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
@@ -255,7 +249,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div>
     <p class="label">Pinkerton Reis Fagundes · Analista de Dados &amp; BI</p>
     <h1 style="margin-top:14px">Bases brutas viram <em>dados confiáveis</em> e decisões claras.</h1>
-    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBAs em Business Intelligence e em Engenharia de Dados. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de bases com dezenas de milhões de registros, conformidade com a LGPD e painéis que substituem planilhas.</p>
+    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBAs em Business Intelligence e em Engenharia de Dados. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de bases com dezenas de milhões de registros e painéis que substituem planilhas.</p>
     <div class="ctas">
       <a class="btn primary" href="#projetos">Ver projetos</a>
       <a class="btn" href="#contato">Entrar em contato</a>
@@ -269,19 +263,18 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     <table>
       <thead><tr><th>métrica</th><th style="text-align:right">valor</th></tr></thead>
       <tbody>
-        <tr><td>linhas mascaradas (LGPD)</td><td class="n">~200M</td></tr>
-        <tr><td>bases auditadas</td><td class="n">18</td></tr>
+        <tr><td>bases no escopo da auditoria</td><td class="n">18</td></tr>
         <tr><td>maior base auditada</td><td class="n">78M</td></tr>
         <tr><td>pipelines em produção</td><td class="n todo">n</td></tr>
       </tbody>
     </table>
-    <div class="foot">4 rows · PostgreSQL</div>
+    <div class="foot">3 rows · PostgreSQL</div>
   </div>
   </div>
 </header>
 
 <section id="projetos">
-  <div class="sec-head"><h2>Projetos</h2><span class="label">5 cases · dados anonimizados</span></div>
+  <div class="sec-head"><h2>Projetos</h2><span class="label">4 cases · dados anonimizados</span></div>
   <div class="cases">
 
     <article class="case">
@@ -316,47 +309,14 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">02 / governança</span><span class="status prod">em produção</span></div>
-      <div>
-        <h3>Mascaramento LGPD em ~200 milhões de registros</h3>
-        <p class="sum">Anonimização de dados pessoais (documentos e telefones) em escala, com exportação em streaming direto para o S3 sem estourar memória.</p>
-        <div class="pab">
-          <div><p class="label">Problema</p><p>Compartilhar bases sem expor dados pessoais e sem travar o banco em exportações gigantes.</p></div>
-          <div><p class="label">Abordagem</p><p>Scripts SQL de mascaramento por tipo de campo e export via COPY em streaming para o S3.</p></div>
-          <div><p class="label">Resultado</p><p class="todo">Ex.: tempo de export, volume entregue</p></div>
-        </div>
-        <ul class="stack"><li>SQL</li><li>PostgreSQL / RDS</li><li>AWS S3</li><li>LGPD</li></ul>
-        <span class="more soon">case completo em breve</span>
-      </div>
-    <figure class="viz" data-viz="mask">
-      <div class="win">
-        <div class="win-bar"><span>mascaramento · lgpd</span><span class="live">processando</span></div>
-        <div class="win-body">
-          <table class="mask">
-            <thead><tr><th>nome</th><th>cpf</th><th>telefone</th></tr></thead>
-            <tbody>
-              <tr><td data-c="Ana Ribeiro">A** R******</td><td data-c="482.193.775-20">***.193.775-**</td><td data-c="(24) 99812-3307">(24) *****-3307</td></tr>
-              <tr><td data-c="Bruno Teixeira">B**** T*******</td><td data-c="315.880.402-91">***.880.402-**</td><td data-c="(21) 98455-1029">(21) *****-1029</td></tr>
-              <tr><td data-c="Carla Mendes">C**** M*****</td><td data-c="097.664.218-35">***.664.218-**</td><td data-c="(11) 97302-6684">(11) *****-6684</td></tr>
-              <tr><td data-c="Diego Fontes">D**** F*****</td><td data-c="760.251.993-08">***.251.993-**</td><td data-c="(31) 99127-4450">(31) *****-4450</td></tr>
-            </tbody>
-          </table>
-          <div class="mask-foot"><span>linhas mascaradas</span><b data-masked>200.000.000</b></div>
-        </div>
-      </div>
-      <figcaption>ilustração animada · pessoas e documentos fictícios</figcaption>
-    </figure>
-    </article>
-
-    <article class="case">
-      <div class="meta"><span class="id">03 / qualidade</span><span class="status prod">concluído</span></div>
+      <div class="meta"><span class="id">02 / qualidade</span><span class="status">em andamento</span></div>
       <div>
         <h3>Framework de diagnóstico e auditoria de bases</h3>
         <p class="sum">Metodologia padronizada para avaliar a qualidade de grandes bases de dados: cobertura, duplicidade, consistência e recência.</p>
         <div class="pab">
           <div><p class="label">Problema</p><p>Bases de 5M a 78M de registros sem um critério comum para avaliar a qualidade.</p></div>
           <div><p class="label">Abordagem</p><p>Duas etapas (diagnóstico e auditoria estatística) e uma biblioteca de queries reutilizáveis.</p></div>
-          <div><p class="label">Resultado</p><p>18 bases avaliadas e documentadas no mesmo padrão. <span class="todo">Tempo por base?</span></p></div>
+          <div><p class="label">Resultado</p><p class="todo">A completar: quantas das 18 bases já têm diagnóstico e auditoria</p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>Estatística descritiva</li><li>Data quality</li><li>Documentação</li></ul>
         <span class="more soon">case completo em breve</span>
@@ -380,7 +340,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">04 / BI</span><span class="status prod">entregue</span></div>
+      <div class="meta"><span class="id">03 / BI</span><span class="status prod">entregue</span></div>
       <div>
         <h3>Power BI alimentado por API de ERP</h3>
         <p class="sum">Integração de um ERP via API REST com scripts Python para alimentar um modelo de vendas no Power BI.</p>
@@ -423,7 +383,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">05 / produto</span><span class="status">em desenvolvimento</span></div>
+      <div class="meta"><span class="id">04 / produto</span><span class="status">em desenvolvimento</span></div>
       <div>
         <h3>Dashboard de entrega para clientes em Streamlit</h3>
         <p class="sum">Substituição da entrega em Excel estático por um painel interativo, com segurança por cliente e downloads de arquivos grandes.</p>
@@ -621,34 +581,6 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         var n = document.createElement('i'); n.className = 'new'; sq.appendChild(n);
         if (sq.children.length > 12) sq.removeChild(sq.firstElementChild);
         await wait(2200, el);
-      }
-    },
-    mask: async function (el) {
-      var cells = [].slice.call(el.querySelectorAll('td[data-c]'));
-      var out = el.querySelector('[data-masked]');
-      cells.forEach(function (c) { c.dataset.m = c.textContent; });
-      var glyphs = '#%*@&0123456789';
-      for (;;) {
-        cells.forEach(function (c) { c.textContent = c.dataset.c; c.classList.add('clear'); });
-        out.textContent = '0';
-        await wait(1100, el);
-        var total = 0;
-        for (var r = 0; r < cells.length; r += 3) {
-          var row = cells.slice(r, r + 3);
-          for (var f = 0; f < 7; f++) {
-            row.forEach(function (c) {
-              var a = c.dataset.c, m = c.dataset.m, s = '';
-              for (var i = 0; i < a.length; i++) s += a[i] === m[i] ? a[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
-              c.textContent = s;
-            });
-            await sleep(55);
-          }
-          row.forEach(function (c) { c.textContent = c.dataset.m; c.classList.remove('clear'); });
-          var from = total; total += 50000000;
-          tween(500, function (e) { out.textContent = nf.format(Math.round(from + (total - from) * e)); });
-          await wait(380, el);
-        }
-        await wait(3200, el);
       }
     },
     audit: async function (el) {
