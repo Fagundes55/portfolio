@@ -249,7 +249,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div>
     <p class="label">Pinkerton Reis Fagundes · Analista de Dados &amp; BI</p>
     <h1 style="margin-top:14px">Bases brutas viram <em>dados confiáveis</em> e decisões claras.</h1>
-    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBAs em Business Intelligence e em Engenharia de Dados. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de bases com até 167 milhões de registros e painéis que substituem planilhas.</p>
+    <p class="lede">Sou Pinkerton, analista de dados desde 2022, com MBAs em Business Intelligence e em Engenharia de Dados. Trabalho com enriquecimento e qualidade de dados em escala: pipelines em produção, auditoria de tabelas com mais de 100 milhões de linhas e painéis que substituem planilhas.</p>
     <div class="ctas">
       <a class="btn primary" href="#projetos">Ver projetos</a>
       <a class="btn" href="#contato">Entrar em contato</a>
@@ -263,12 +263,11 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     <table>
       <thead><tr><th>métrica</th><th style="text-align:right">valor</th></tr></thead>
       <tbody>
-        <tr><td>bases auditadas</td><td class="n">18</td></tr>
-        <tr><td>maior base auditada</td><td class="n">167M</td></tr>
+        <tr><td>linhas na maior tabela</td><td class="n">100M+</td></tr>
         <tr><td>pipelines em produção</td><td class="n todo">n</td></tr>
       </tbody>
     </table>
-    <div class="foot">3 rows · PostgreSQL</div>
+    <div class="foot">2 rows · PostgreSQL</div>
   </div>
   </div>
 </header>
@@ -309,14 +308,14 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">02 / grandes volumes</span><span class="status prod">concluído</span></div>
+      <div class="meta"><span class="id">02 / grandes volumes</span></div>
       <div>
-        <h3>Carga e auditoria de tabelas com até 167 milhões de linhas</h3>
-        <p class="sum">Manipulação de tabelas grandes, do arquivo bruto ao PostgreSQL, com auditoria e análise em SQL.</p>
+        <h3>Manipulação e auditoria de grandes tabelas</h3>
+        <p class="sum">Do arquivo bruto à análise: carga, auditoria e consulta de tabelas com mais de 100 milhões de linhas.</p>
         <div class="pab">
           <div><p class="label">Problema</p><p>Arquivos enormes, com encoding e linhas problemáticas, difíceis de carregar sem perder dados.</p></div>
-          <div><p class="label">Abordagem</p><p>Leitura tolerante no DuckDB, carga única no PostgreSQL e auditoria em SQL.</p></div>
-          <div><p class="label">Resultado</p><p>18 bases carregadas, auditadas e analisadas. Na maior, 167 milhões de linhas em cerca de 1 dia, com 0,009% de perda.</p></div>
+          <div><p class="label">Abordagem</p><p>Tratamento dos arquivos, carga no PostgreSQL e auditoria em SQL.</p></div>
+          <div><p class="label">Resultado</p><p>Dados carregados, com a qualidade conhecida e prontos para análise.</p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>PostgreSQL</li><li>DuckDB</li><li>Python</li></ul>
         <span class="more soon">case completo em breve</span>
@@ -327,9 +326,9 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
         <div class="win-body audit">
           <p class="audit-head">indicador · valor · status</p>
           <ul class="bars">
-            <li data-v="97" data-min="90"><span>CPF/CNPJ válido</span><span class="track"><span class="fill" style="--v:97%"></span></span><span class="val">97%</span><span class="pill ok">ok</span></li>
-            <li data-v="68" data-min="60"><span>telefone válido</span><span class="track"><span class="fill" style="--v:68%"></span></span><span class="val">68%</span><span class="pill ok">ok</span></li>
-            <li data-v="41" data-min="50"><span>e-mail válido</span><span class="track"><span class="fill" style="--v:41%"></span></span><span class="val">41%</span><span class="pill nok">falha</span></li>
+            <li data-v="97" data-min="90"><span>chave válida</span><span class="track"><span class="fill" style="--v:97%"></span></span><span class="val">97%</span><span class="pill ok">ok</span></li>
+            <li data-v="68" data-min="60"><span>campo A válido</span><span class="track"><span class="fill" style="--v:68%"></span></span><span class="val">68%</span><span class="pill ok">ok</span></li>
+            <li data-v="41" data-min="50"><span>campo B válido</span><span class="track"><span class="fill" style="--v:41%"></span></span><span class="val">41%</span><span class="pill nok">falha</span></li>
             <li data-v="4" data-max="5"><span>duplicidade</span><span class="track"><span class="fill" style="--v:4%"></span></span><span class="val">4%</span><span class="pill ok">ok</span></li>
             <li data-v="55" data-min="60"><span>recência &lt; 12 meses</span><span class="track"><span class="fill" style="--v:55%"></span></span><span class="val">55%</span><span class="pill nok">falha</span></li>
           </ul>
