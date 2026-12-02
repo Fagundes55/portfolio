@@ -309,16 +309,16 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">02 / qualidade</span><span class="status">em andamento</span></div>
+      <div class="meta"><span class="id">02 / grandes volumes</span><span class="status prod">concluído</span></div>
       <div>
-        <h3>Framework de diagnóstico e auditoria de bases</h3>
-        <p class="sum">Metodologia padronizada para avaliar a qualidade de grandes bases de dados: cobertura, duplicidade, consistência e recência.</p>
+        <h3>Carga e auditoria de tabelas com até 167 milhões de linhas</h3>
+        <p class="sum">Manipulação de tabelas grandes, do arquivo bruto ao PostgreSQL, com auditoria e análise em SQL.</p>
         <div class="pab">
-          <div><p class="label">Problema</p><p>Bases de até 167 milhões de registros sem um critério comum para avaliar a qualidade.</p></div>
-          <div><p class="label">Abordagem</p><p>Duas etapas (diagnóstico e auditoria estatística) e uma biblioteca de queries reutilizáveis.</p></div>
-          <div><p class="label">Resultado</p><p>18 bases com diagnóstico e auditoria individual feitos. Validação cruzada e score são as próximas etapas.</p></div>
+          <div><p class="label">Problema</p><p>Arquivos enormes, com encoding e linhas problemáticas, difíceis de carregar sem perder dados.</p></div>
+          <div><p class="label">Abordagem</p><p>Leitura tolerante no DuckDB, carga única no PostgreSQL e auditoria em SQL.</p></div>
+          <div><p class="label">Resultado</p><p>18 bases carregadas, auditadas e analisadas. Na maior, 167 milhões de linhas em cerca de 1 dia, com 0,009% de perda.</p></div>
         </div>
-        <ul class="stack"><li>SQL</li><li>Estatística descritiva</li><li>Data quality</li><li>Documentação</li></ul>
+        <ul class="stack"><li>SQL</li><li>PostgreSQL</li><li>DuckDB</li><li>Python</li></ul>
         <span class="more soon">case completo em breve</span>
       </div>
     <figure class="viz" data-viz="audit">
