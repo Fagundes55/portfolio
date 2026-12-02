@@ -269,7 +269,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
       <thead><tr><th>métrica</th><th style="text-align:right">valor</th></tr></thead>
       <tbody>
         <tr><td>linhas mascaradas (LGPD)</td><td class="n">~200M</td></tr>
-        <tr><td>bases no lote de auditoria</td><td class="n">18</td></tr>
+        <tr><td>bases auditadas</td><td class="n">18</td></tr>
         <tr><td>maior base auditada</td><td class="n">78M</td></tr>
         <tr><td>pipelines em produção</td><td class="n todo">n</td></tr>
       </tbody>
@@ -298,7 +298,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
       </div>
     <figure class="viz" data-viz="dag">
       <div class="win">
-        <div class="win-bar"><span>airflow · dag_enriquecimento</span><span class="live">ativo</span></div>
+        <div class="win-bar"><span>airflow · dag_dados_publicos</span><span class="live">ativo</span></div>
         <div class="win-body">
           <ol class="dag">
             <li class="success" data-task><span class="dot"></span><span>extrai_fonte_publica</span><span class="st">success</span></li>
@@ -348,14 +348,14 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
     </article>
 
     <article class="case">
-      <div class="meta"><span class="id">03 / qualidade</span><span class="status">processo padrão</span></div>
+      <div class="meta"><span class="id">03 / qualidade</span><span class="status prod">concluído</span></div>
       <div>
         <h3>Framework de diagnóstico e auditoria de bases</h3>
-        <p class="sum">Metodologia padronizada para avaliar cada base recebida para enriquecimento: cobertura, duplicidade, consistência e recência.</p>
+        <p class="sum">Metodologia padronizada para avaliar a qualidade de grandes bases de dados: cobertura, duplicidade, consistência e recência.</p>
         <div class="pab">
-          <div><p class="label">Problema</p><p>Bases de 5M a 78M de registros chegavam sem avaliação comum de qualidade.</p></div>
+          <div><p class="label">Problema</p><p>Bases de 5M a 78M de registros sem um critério comum para avaliar a qualidade.</p></div>
           <div><p class="label">Abordagem</p><p>Duas etapas (diagnóstico e auditoria estatística) e uma biblioteca de queries reutilizáveis.</p></div>
-          <div><p class="label">Resultado</p><p>Lote de 18 bases documentado no mesmo padrão. <span class="todo">Tempo por base?</span></p></div>
+          <div><p class="label">Resultado</p><p>18 bases avaliadas e documentadas no mesmo padrão. <span class="todo">Tempo por base?</span></p></div>
         </div>
         <ul class="stack"><li>SQL</li><li>Estatística descritiva</li><li>Data quality</li><li>Documentação</li></ul>
         <a class="more" href="#">Ver case completo →</a>
@@ -475,7 +475,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:cent
   <div class="exp">
     <div class="row">
       <span class="when">mai 2026 — atual</span>
-      <div><h3>Analista de Dados (DBM) · Everon</h3><p>Engenharia e qualidade de dados para enriquecimento e inteligência comercial. Pipelines em produção com Airflow e dbt na AWS, mascaramento LGPD em ~200 milhões de registros e auditoria de bases de até 78 milhões de registros. Também tratamento, higienização e segmentação de contatos em SQL e PostgreSQL para prospecção e campanhas.</p></div>
+      <div><h3>Analista de Dados (DBM) · Everon</h3><p>Engenharia e análise de dados: tratamento, qualidade e governança de grandes volumes de dados em SQL e PostgreSQL, com pipelines automatizados na nuvem.</p></div>
     </div>
     <div class="row">
       <span class="when">jul 2025 — mai 2026</span>
